@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;font-family:sans-serif;user-select:none}
+body{margin:0;padding:4px;background:#1e2229;color:#fff;display:flex;flex-direction:column;align-items:center}
+.bezel{background:#2b303a;border:3px solid #434a54;border-radius:10px;padding:6px;width:100%;max-width:760px}
+.top-bar{display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;font-weight:bold;padding:0 4px}
+.screen{background:#d9e2ec;border:2px solid #101318;height:235px;color:#102a43;position:relative;overflow:hidden}
+.header{display:flex;justify-content:space-between;align-items:center;padding:3px 6px;background:#f0f4f8;border-bottom:1px solid #bcccdc;height:28px}
+.logo{color:#c62828;font-weight:900;font-size:13px}
+.btn-comm{background:#243b53;color:#fff;border:none;padding:3px 6px;border-radius:3px;font-size:10px;font-weight:bold}
+.main-body{display:flex;height:205px;width:100%}
+.process{flex:1;min-width:0;background:linear-gradient(to bottom,#38b2ac 36%,#e2e8f0 36%);padding:5px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.duct{position:absolute;top:10px;left:8px;right:8px;height:14px;background:#cbd5e1;border:1.5px solid #64748b}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;z-index:2}
+.unit{display:flex;flex-direction:column;align-items:center;min-width:0;overflow:hidden}
+.box{width:100%;height:62px;background:#f1f5f9;border:1.5px solid #475569;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:3px;position:relative}
+.blower{width:22px;height:22px;border:2px solid #64748b;border-radius:50%;margin-top:3px;background:#e2e8f0}
+.blower.on{border-color:#16a34a;background:#dcfce7}
+.tag{width:96%;text-align:center;font-size:7px;font-weight:bold;padding:1px;background:#94a3b8}
+.tag.on{background:#22c55e;color:#fff}
+.fans{display:flex;gap:3px;margin:3px 0;background:#cbd5e1;padding:1px 4px;border:1px solid #94a3b8}
+.fan{width:12px;height:12px;border-radius:50%;border:1px solid #334155;font-size:8px;display:flex;align-items:center;justify-content:center}
+.spin{animation:sp .6s linear infinite;color:#15803d;border-color:#15803d}
+@keyframes sp{100%{transform:rotate(360deg)}}
+.btn-self{width:100%;background:#1e3a8a;color:#fff;border:1.5px solid #172554;border-radius:3px;padding:2px;font-size:9px;font-weight:bold;line-height:1.05}
+.sensors{width:98px;flex-shrink:0;background:#cbd5e1;padding:3px;display:flex;flex-direction:column;justify-content:space-between;border-left:1.5px solid #94a3b8}
+.s-row{display:flex;justify-content:space-between;align-items:center;background:#1e3a8a;color:#fff;padding:1.5px 3px;border-radius:2px;font-size:8px;font-weight:bold}
+.s-val{background:#e2e8f0;color:#0f172a;padding:0 3px;min-width:34px;text-align:right;position:relative}
+.side{width:32px;flex-shrink:0;background:#94a3b8;border-left:1.5px solid #64748b;display:flex;flex-direction:column;align-items:center;padding:5px 0;gap:6px}
+.icon{width:24px;height:24px;background:#cbd5e1;border:1.5px solid #475569;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.warn{position:absolute;top:-2px;right:-2px;background:#facc15;color:#000;border:1px solid #000;font-size:7px;font-weight:900;width:10px;height:10px;display:none;align-items:center;justify-content:center}
+.no-comm .warn{display:flex}
+#scr-params{display:none;background:#2dd4bf;height:235px;padding:6px;flex-direction:column}
+.p-title{background:#1e3a8a;color:#fff;text-align:center;padding:3px;font-weight:bold;font-size:10px;margin-bottom:4px}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1}
+.p-card{background:rgba(255,255,255,.3);border:1px solid #0d9488;padding:4px}
+.p-card h4{margin:0 0 3px;background:#1e3a8a;color:#fff;text-align:center;padding:2px;font-size:9px}
+.p-item{display:flex;justify-content:space-between;margin-bottom:2px;background:#1e3a8a;padding:1.5px 4px;align-items:center}
+.p-item span{color:#fff;font-size:8.5px}
+.p-in{width:38px;text-align:right;font-weight:bold;border:none;padding:1px;font-size:9px}
+.panel{margin-top:6px;background:#d1d5db;border:2px solid #9ca3af;border-radius:8px;padding:5px;width:100%;max-width:760px;color:#111827;display:flex;align-items:center;gap:6px}
+.sw-row{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.sw-box{background:#1f2937;color:#fff;padding:4px 2px;border-radius:4px}
+.m-btn{font-size:8px;padding:3px;border:none;border-radius:2px;background:#4b5563;color:#fff;font-weight:bold;margin:2px 1px}
+.m-btn.sel{background:#22c55e;color:#000}
+.estop{background:#dc2626;color:#fff;border:3px solid #facc15;border-radius:50%;width:46px;height:46px;font-weight:900;font-size:7.5px;flex-shrink:0}
+.estop.act{background:#7f1d1d}
+
+</style>
+</head>
+<body>
+
+<div class="bezel">
+  <div class="top-bar"><span style="color:#3dcd58">Schneider Electric</span><span style="color:#8c95a6">Magelis HMIGTO3510</span></div>
+  <div class="screen" id="hmi">
+    <div id="scr-main">
+      <div class="header"><span class="logo">♥ VISONCLEI</span><button class="btn-comm" onclick="togComm()" id="bComm">CLP: ONLINE</button></div>
+      <div class="main-body">
+        <div class="process"><div class="duct"></div><div class="grid" id="unitsGrid"></div></div>
+        <div class="sensors" id="sensorsCol"></div>
+        <div class="side">
+          <div class="icon" onclick="alert('Sem alarmes ativos')">🔔</div>
+          <div class="icon" onclick="openP()">🛠️</div>
+          <div class="icon" onclick="alert('Acesso Liberado')">🔓</div>
+        </div>
+      </div>
+    </div>
+    <div id="scr-params">
+      <div class="p-title">SELF - TEMPOS E SETPOINTS</div>
+      <div class="p-grid">
+        <div class="p-card"><h4>TEMPOS (s)</h4>
+          <div class="p-item"><span>Alarmes Gerais</span><input type="number" class="p-in" value="5"></div>
+          <div class="p-item"><span>Ret Liga Self-01</span><input type="number" class="p-in" id="r1" value="2"></div>
+          <div class="p-item"><span>Ret Liga Self-02</span><input type="number" class="p-in" id="r2" value="4"></div>
+          <div class="p-item"><span>Ret Liga Self-03</span><input type="number" class="p-in" id="r3" value="6"></div>
+          <div class="p-item"><span>Ret Liga Self-04</span><input type="number" class="p-in" id="r4" value="8"></div>
+        </div>
+        <div class="p-card"><h4>SETPOINTS (°C)</h4>
+          <div class="p-item"><span>Temperatura</span><input type="number" step="0.5" class="p-in" id="spG" value="21.0" onchange="syncSP()"></div>
+          <div class="p-item"><span>TMP Self-01</span><input type="number" step="0.5" class="p-in" id="sp1" value="21.0"></div>
+          <div class="p-item"><span>TMP Self-02</span><input type="number" step="0.5" class="p-in" id="sp2" value="21.0"></div>
+          <div class="p-item"><span>TMP Self-03</span><input type="number" step="0.5" class="p-in" id="sp3" value="21.0"></div>
+          <div class="p-item"><span>TMP Self-04</span><input type="number" step="0.5" class="p-in" id="sp4" value="21.0"></div>
+        </div>
+      </div>
+      <button onclick="closeP()" style="margin-top:6px;background:#1e3a8a;color:#fff;border:2px solid #fff;padding:5px;font-weight:bold">↩ VOLTAR</button>
+    </div>
+  </div>
+</div>
+<div class="panel">
+  <div class="sw-row" id="swRow"></div>
+  <div style="text-align:center"><button class="estop" id="eBtn" onclick="togE()">EMERG.<br>STOP</button></div>
+</div>
+<script>
+let online=true,estop=false,modes={1:'D',2:'D',3:'D',4:'D'},run={1:false,2:false,3:false,4:false},t={1:23.5,2:22.8,3:24.1,4:21.9},tmr={};
+const ug=document.getElementById('unitsGrid'),sc=document.getElementById('sensorsCol'),sr=document.getElementById('swRow');
+sc.innerHTML=`<div class="s-row" style="background:#0f172a"><span>SP TMP</span><div class="s-val" id="dSp">21.0°C<span class="warn">!</span></div></div>`;
+for(let i=1;i<=4;i++){
+  ug.innerHTML+=`<div class="unit"><div class="box"><span class="warn">!</span><div class="blower" id="bl${i}"></div><div class="tag" id="st${i}">DESLIGADA</div></div><div class="fans"><div class="fan" id="fa${i}">❖</div><div class="fan" id="fb${i}">❖</div></div><button class="btn-self" onclick="openP()">SELF<br>0${i}</button></div>`;
+  sc.innerHTML+=`<div class="s-row"><span>TMP-0${i}</span><div class="s-val" id="t${i}">${t[i]}°C<span class="warn">!</span></div></div><div class="s-row"><span>UMD-0${i}</span><div class="s-val" id="u${i}">${50+i*2} %<span class="warn">!</span></div></div>`;
+  sr.innerHTML+=`<div class="sw-box"><div style="font-size:10px;font-weight:bold">SELF-0${i}</div><div><button class="m-btn" onclick="setM(${i},'A',this)">AUT</button><button class="m-btn sel" onclick="setM(${i},'D',this)">D</button><button class="m-btn" onclick="setM(${i},'M',this)">MAN</button></div></div>`;
+}
+function openP(){document.getElementById('scr-main').style.display='none';document.getElementById('scr-params').style.display='flex'}
+function closeP(){document.getElementById('scr-params').style.display='none';document.getElementById('scr-main').style.display='block';document.getElementById('dSp').innerHTML=parseFloat(document.getElementById('spG').value).toFixed(1)+'°C<span class="warn">!</span>'}
+function syncSP(){let v=document.getElementById('spG').value;for(let i=1;i<=4;i++)document.getElementById('sp'+i).value=v}
+function togComm(){online=!online;document.getElementById('hmi').classList.toggle('no-comm',!online);const b=document.getElementById('bComm');b.innerText=online?'CLP: ONLINE':'SEM COMUNICAÇÃO';b.style.background=online?'#243b53':'#dc2626';if(!online)for(let i=1;i<=4;i++){document.getElementById('t'+i).innerHTML='0.0°C<span class="warn">!</span>';document.getElementById('u'+i).innerHTML='0 %<span class="warn">!</span>'}}
+function togE(){estop=!estop;document.getElementById('eBtn').classList.toggle('act',estop);for(let i=1;i<=4;i++)estop?setU(i,false):logic(i)}
+function setM(u,m,el){modes[u]=m;el.parentElement.querySelectorAll('.m-btn').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');logic(u)}
+function logic(u){clearTimeout(tmr[u]);if(estop||modes[u]==='D'){setU(u,false);return}if(modes[u]==='M')setU(u,true);else{const d=parseInt(document.getElementById('r'+u).value)||0,s=document.getElementById('st'+u);s.innerText=`AGUARD. ${d}s`;s.style.background='#f59e0b';tmr[u]=setTimeout(()=>{if(modes[u]==='A'&&!estop)setU(u,true)},d*1000)}}
+function setU(u,on){run[u]=on;const s=document.getElementById('st'+u),b=document.getElementById('bl'+u),fa=document.getElementById('fa'+u),fb=document.getElementById('fb'+u);s.innerText=on?'LIGADA':'DESLIGADA';s.className=on?'tag on':'tag';s.style.background='';b.classList.toggle('on',on);fa.classList.toggle('spin',on);fb.classList.toggle('spin',on)}
+setInterval(()=>{if(!online)return;for(let i=1;i<=4;i++){let sp=parseFloat(document.getElementById('sp'+i).value)||21;if(run[i]&&t[i]>sp)t[i]-=.1;else if(!run[i]&&t[i]<25.5)t[i]+=.1;document.getElementById('t'+i).innerHTML=t[i].toFixed(1)+'°C<span class="warn">!</span>';document.getElementById('u'+i).innerHTML=(50+i*2)+' %<span class="warn">!</span>'}},1500);
+</script>
+</body>
+</html>
